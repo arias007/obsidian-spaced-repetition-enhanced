@@ -1,10 +1,9 @@
-# Obsidian
+# User settings (generated on first run)
 data.json
 
-# OS
+# OS files
 .DS_Store
 Thumbs.db
 
-# IDE
-.idea/
-.vscode/
+# Temp scripts
+*.py
