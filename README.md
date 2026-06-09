@@ -64,3 +64,13 @@ Same as the original project - MIT License.
 ---
 
 *If you find this enhanced version helpful, please also give a ⭐ to the [original project](https://github.com/st3v3nmw/obsidian-spaced-repetition)!*
+## Support
+
+<!-- sponsor-qr:start -->
+If this project helps you, you can support ongoing development with Alipay or Binance.
+
+<p align="center">
+  <img src="assets/sponsor/alipay.jpg" alt="Alipay support QR" width="260" />
+  <img src="assets/sponsor/binance.png" alt="Binance support QR" width="260" />
+</p>
+<!-- sponsor-qr:end -->
