@@ -7,3 +7,6 @@ Thumbs.db
 
 # Temp scripts
 *.py
+
+release-packages/
+*.zip

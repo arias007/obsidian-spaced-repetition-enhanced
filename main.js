@@ -15927,6 +15927,48 @@ var SRTabView = class extends import_obsidian18.ItemView {
 
 // src/ui/obsidian-ui-components/settings-tab.tsx
 var import_obsidian28 = require("obsidian");
+var SETTINGS_EXTRA_CODE_ASSETS = [
+  { path: "extras/code-1.jpg", label: "\u4e8c\u7ef4\u7801 1" },
+  { path: "extras/code-2.png", label: "\u4e8c\u7ef4\u7801 2" }
+];
+async function getOptionalSettingsExtraAsset(plugin, relativePath) {
+  const pluginDir = plugin?.manifest?.dir;
+  const adapter = plugin?.app?.vault?.adapter;
+  if (!pluginDir || !adapter?.exists || !adapter?.getResourcePath) return null;
+  const assetPath = (0, import_obsidian28.normalizePath)(`${pluginDir}/${relativePath}`);
+  if (!await adapter.exists(assetPath)) return null;
+  return adapter.getResourcePath(assetPath);
+}
+async function renderSettingsExtraCodes(plugin, rootEl) {
+  const targetEl = rootEl.querySelector(".sr-main-page .sr-settings-page-content") ?? rootEl;
+  if (targetEl.querySelector(".sr-settings-extra-codes")) return;
+  const codeItems = (await Promise.all(SETTINGS_EXTRA_CODE_ASSETS.map(async (asset) => {
+    const src = await getOptionalSettingsExtraAsset(plugin, asset.path);
+    return src ? { ...asset, src } : null;
+  }))).filter(Boolean);
+  if (codeItems.length === 0) return;
+  const containerEl = targetEl.createDiv({ cls: "sr-settings-extra-codes" });
+  containerEl.createDiv({
+    cls: "sr-settings-extra-codes-title",
+    text: "\u4e8c\u7ef4\u7801"
+  });
+  const gridEl = containerEl.createDiv({ cls: "sr-settings-extra-codes-grid" });
+  for (const item of codeItems) {
+    const codeEl = gridEl.createDiv({ cls: "sr-settings-extra-code" });
+    codeEl.createEl("img", {
+      cls: "sr-settings-extra-code-image",
+      attr: {
+        src: item.src,
+        alt: item.label,
+        loading: "lazy"
+      }
+    });
+    codeEl.createDiv({
+      cls: "sr-settings-extra-code-label",
+      text: item.label
+    });
+  }
+}
 
 // src/ui/obsidian-ui-components/content-container/settings-page/flashcards-page.tsx
 var import_obsidian20 = require("obsidian");
@@ -31153,6 +31195,7 @@ var SRSettingTab = class extends import_obsidian28.PluginSettingTab {
       },
       this.display.bind(this)
     );
+    void renderSettingsExtraCodes(this.plugin, this.containerEl);
   }
   hide() {
     if (this.settingsPageManager) this.settingsPageManager.destroy();

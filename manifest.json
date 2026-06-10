@@ -1,7 +1,7 @@
 {
   "id": "obsidian-spaced-repetition-enhanced",
   "name": "Spaced Repetition Enhanced",
-  "version": "1.13.9-enhanced.1",
+  "version": "1.13.9-enhanced.2",
   "minAppVersion": "1.2.8",
   "description": "Enhanced fork of Spaced Repetition: Tab view in status bar, Open PDF externally, PDF toolbar anti-squeeze. Based on v1.13.9 by Stephen Mwangi.",
   "author": "Stephen Mwangi (original), Mulati (enhancements)",
